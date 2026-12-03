@@ -46,6 +46,18 @@ pnpm preview
 sh tools/macos/build.sh
 ```
 
+## macOS 导入工具首次打开
+
+项目的本地构建脚本使用临时签名，未经过 Apple 公证。若从项目 Release 下载的导入工具首次打开时出现「无法验证开发者」或「无法打开」等提示，请先确认下载来源。在「系统设置 → 隐私与安全性」中选择「仍要打开」（如可用）。
+
+若已将导入工具放入「应用程序」，且确认来源可信，可在终端执行：
+
+```sh
+xattr -dr com.apple.quarantine "/Applications/Live Photo Importer.app"
+```
+
+此命令只移除指定应用的下载隔离属性，不关闭全局安全保护。仍提示损坏时请重新下载；不要绕过明确的恶意软件警告。[Apple 官方说明](https://support.apple.com/zh-cn/102445)。
+
 ## 许可
 
 [GPL-3.0-or-later](LICENSE)。第三方软件和 CC0 音频的版权、来源与许可证见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) 和 [licenses/](licenses/)。
