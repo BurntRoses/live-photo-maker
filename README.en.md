@@ -44,6 +44,18 @@ Build output: `dist/index.html` and `dist/audio/`. The Mac importer requires Xco
 sh tools/macos/build.sh
 ```
 
+## Opening the Mac importer
+
+The local build uses ad-hoc signing and is not notarized by Apple. If an importer downloaded from this project's release page is blocked, verify its source, then choose **Open Anyway** in System Settings → Privacy & Security, if available.
+
+If the verified importer is installed in Applications, you may remove only its download quarantine attribute:
+
+```sh
+xattr -dr com.apple.quarantine "/Applications/Live Photo Importer.app"
+```
+
+This does not disable system-wide protection. Download a fresh copy if damage persists, and do not override an explicit malware warning. [Apple Support](https://support.apple.com/en-us/102445).
+
 ## License
 
 [GPL-3.0-or-later](LICENSE). See [third-party notices](THIRD_PARTY_NOTICES.md) and [licenses](licenses/) for software and CC0 audio sources.
